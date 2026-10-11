@@ -1,0 +1,55 @@
+name: Update stable release
+
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-stable-release
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: macos-14
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_ANALYTICS: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - run: python3 -m unittest discover -s tests -v
+      - name: Prepare stable update
+        id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_release.py
+      - name: Validate update
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          tap_dir="$(brew --repository)/Library/Taps/mywnep/homebrew-easytier"
+          mkdir -p "$(dirname "$tap_dir")"
+          ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+          brew fetch --formula --arch=all mywnep/easytier/easytier
+          brew install --formula mywnep/easytier/easytier
+          brew test mywnep/easytier/easytier
+      - name: Create or update upgrade PR
+        if: steps.update.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: automation/stable-release
+          delete-branch: true
+          commit-message: 'chore(formula): update EasyTier stable release'
+          title: Update EasyTier stable release
+          assignees: mywnep
+          body: |
+            Update EasyTier to the latest official stable release.
+
+            Both macOS archives have been downloaded and verified against their GitHub SHA-256 digests. Installation and configuration checks passed on Apple Silicon. Review and merge manually.
+          add-paths: Formula/easytier.rb
