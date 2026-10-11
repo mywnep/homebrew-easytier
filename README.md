@@ -8,6 +8,7 @@ Install `easytier-core` and `easytier-cli` from [official EasyTier releases](htt
 
 ```sh
 brew tap mywnep/easytier
+brew trust --formula mywnep/easytier/easytier
 brew install mywnep/easytier/easytier
 ```
 
@@ -51,3 +52,9 @@ brew uninstall mywnep/easytier/easytier
 ```
 
 Configuration in `$(brew --prefix)/etc/easytier`, state in `$(brew --prefix)/var/lib/easytier`, and logs are preserved.
+
+## References
+
+- [EasyTier](https://github.com/EasyTier/EasyTier): upstream project and installation instructions.
+- [EasyTier documentation](https://easytier.cn/en/): networking and configuration guides.
+- [Brewforge easytier-gui](https://github.com/Brewforge/homebrew-chinese/blob/main/Casks/e/easytier-gui.rb): Homebrew cask for the graphical client. See the upstream [Homebrew installation discussion (#185)](https://github.com/EasyTier/EasyTier/issues/185).

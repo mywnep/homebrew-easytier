@@ -8,6 +8,7 @@
 
 ```sh
 brew tap mywnep/easytier
+brew trust --formula mywnep/easytier/easytier
 brew install mywnep/easytier/easytier
 ```
 
@@ -51,3 +52,9 @@ brew uninstall mywnep/easytier/easytier
 ```
 
 卸载会保留 `$(brew --prefix)/etc/easytier` 中的配置、`$(brew --prefix)/var/lib/easytier` 中的状态数据和日志。
+
+## 参考资源
+
+- [EasyTier](https://github.com/EasyTier/EasyTier)：上游项目与安装说明。
+- [EasyTier 文档](https://easytier.cn/)：组网与配置指南。
+- [Brewforge easytier-gui](https://github.com/Brewforge/homebrew-chinese/blob/main/Casks/e/easytier-gui.rb)：图形客户端的 Homebrew Cask，参见上游 [Homebrew 安装方式讨论（#185）](https://github.com/EasyTier/EasyTier/issues/185)。
