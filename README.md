@@ -51,7 +51,7 @@ sudo brew services stop mywnep/easytier/easytier
 brew uninstall mywnep/easytier/easytier
 ```
 
-Configuration in `$(brew --prefix)/etc/easytier`, state in `$(brew --prefix)/var/lib/easytier`, and logs are preserved.
+Uninstalling keeps the configuration in `$(brew --prefix)/etc/easytier` and the service logs.
 
 ## References
 

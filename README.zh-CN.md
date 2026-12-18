@@ -51,7 +51,7 @@ sudo brew services stop mywnep/easytier/easytier
 brew uninstall mywnep/easytier/easytier
 ```
 
-卸载会保留 `$(brew --prefix)/etc/easytier` 中的配置、`$(brew --prefix)/var/lib/easytier` 中的状态数据和日志。
+卸载后，`$(brew --prefix)/etc/easytier` 中的配置文件和服务日志都会保留。
 
 ## 参考资源
 

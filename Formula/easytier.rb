@@ -45,7 +45,7 @@ class Easytier < Formula
     <<~EOS
       Create #{etc}/easytier/config.toml before starting the service. An example is installed at #{opt_pkgshare}/config.toml.example.
 
-      Stop any EasyTier GUI-managed instance before starting this service. Configuration and state in #{etc}/easytier and #{var}/lib/easytier are preserved on uninstall.
+      Stop any EasyTier GUI-managed instance before starting this service. Configuration in #{etc}/easytier is preserved on uninstall.
     EOS
   end
 
@@ -53,7 +53,6 @@ class Easytier < Formula
     run [opt_bin/"easytier-core", "--config-file", etc/"easytier/config.toml"]
     keep_alive true
     require_root true
-    working_dir var/"lib/easytier"
     log_path var/"log/easytier.log"
     error_log_path var/"log/easytier.log"
   end
