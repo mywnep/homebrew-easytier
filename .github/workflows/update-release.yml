@@ -37,7 +37,8 @@ jobs:
           mkdir -p "$(dirname "$tap_dir")"
           ln -s "$GITHUB_WORKSPACE" "$tap_dir"
           brew trust --formula mywnep/easytier/easytier
-          brew fetch --formula --arch=all mywnep/easytier/easytier
+          # --arch=all can skip both ZIPs when the formula has no Homebrew bottles.
+          brew fetch --formula --all-platforms mywnep/easytier/easytier
           brew install --formula mywnep/easytier/easytier
           brew test mywnep/easytier/easytier
       - name: Create or update upgrade PR
