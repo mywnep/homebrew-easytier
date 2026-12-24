@@ -2,10 +2,10 @@ class Easytier < Formula
   desc "Decentralized mesh VPN with WireGuard support"
   homepage "https://easytier.cn/"
   arch = on_arch_conditional arm: "aarch64", intel: "x86_64"
-  url "https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-macos-#{arch}-v2.6.4.zip"
+  url "https://github.com/EasyTier/EasyTier/releases/download/v2.7.2/easytier-macos-#{arch}-v2.7.2.zip"
   sha256 on_arch_conditional(
-    arm:   "4be1882d1aa36d31c1d6ba0596f2cf8a097e371f8da124212324b2e0f8df7e4b",
-    intel: "89fc28a6e6995259d76ce3f11775220e8a21c760e94df91a6a9db30a69b6982e",
+    arm:   "03f862277038030a58b875c2d091a3933727669bc1ad1ec77dda90bd15ccf9ab",
+    intel: "e9b7faff2c159d5a50d4a14c276f9115931d368df1950e717bca9895276f4797",
   )
   license "LGPL-3.0-only"
 
