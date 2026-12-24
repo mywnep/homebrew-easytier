@@ -26,6 +26,7 @@ jobs:
           tap_dir="$(brew --repository)/Library/Taps/mywnep/homebrew-easytier"
           mkdir -p "$(dirname "$tap_dir")"
           ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+          brew trust --formula mywnep/easytier/easytier
       - run: brew style Formula/easytier.rb
       - run: brew install --formula mywnep/easytier/easytier
       - run: brew test mywnep/easytier/easytier
